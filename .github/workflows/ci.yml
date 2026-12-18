@@ -9,5 +9,8 @@ jobs:
       - name: Récupérer le code
         uses: actions/checkout@v4
 
+      - name: Vérifier que index.html n'est pas vide
+        run: test -s index.html
+
       - name: Vérifier la présence du gros titre
         run: grep -qi "<h1" index.html
