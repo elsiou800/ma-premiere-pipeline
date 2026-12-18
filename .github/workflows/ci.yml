@@ -1,0 +1,8 @@
+name : Vérification HTML
+
+on : 
+
+  0 : push
+
+jobs : 
+  check-h1 : $.jobs["check-h1"]
