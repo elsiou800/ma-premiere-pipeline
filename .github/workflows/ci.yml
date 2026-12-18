@@ -1,8 +1,13 @@
-name : Vérification HTML
+name: Vérification HTML
 
-on : 
+on: [push]
 
-  0 : push
+jobs:
+  check-h1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
 
-jobs : 
-  check-h1 : $.jobs["check-h1"]
+      - name: Vérifier la présence du gros titre
+        run: grep -qi "<h1" index.html
